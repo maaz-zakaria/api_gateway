@@ -1,0 +1,14 @@
+1. health: {'status': 'ok', 'backend': 'memory'}
+2. no key: 401 (expect 401)
+3. valid /users: {'users': {'1': 'Ananya', '2': 'Rahul', '3': 'Meera'}}
+4. valid /orders: {'orders': [{'id': 101, 'item': 'keyboard', 'qty': 2}, {'id': 102, 'item': 'monitor', 'qty': 1}]}
+5. rate limit /users (token bucket capacity=5):
+   req 1: HTTP 200  remaining=4
+   req 2: HTTP 200  remaining=3
+   req 3: HTTP 200  remaining=2
+   req 4: HTTP 200  remaining=1
+   req 5: HTTP 200  remaining=0
+   req 6: HTTP 429  remaining=0
+   req 7: HTTP 429  remaining=0
+   req 8: HTTP 429  remaining=0
+6. metrics: {'total': 11, 'allowed': 7, 'throttled': 3, 'rejected_auth': 1, 'per_client': {'team-alpha': 2, 'team-beta': 8}, 'limiter_backend': 'memory'}
