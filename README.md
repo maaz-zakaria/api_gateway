@@ -178,3 +178,5 @@ Possible future improvements:
 * Add circuit breaker support for failing services
 * Export metrics in Prometheus format
 * Use Redis Lua scripts for safer token bucket updates under high traffic
+
+**Author:** Mohammad Maaz Zakaria | BCA, Amity University Online
